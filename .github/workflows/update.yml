@@ -24,13 +24,15 @@ jobs:
       - name: Install dependencies
         run: pip install requests pillow
 
-      - name: Generate scoreboard PNG
-        run: python generate_scoreboard.py
+      - name: Generate scoreboard and verse PNGs
+        run: |
+          python generate_scoreboard.py
+          python generate_verse.py
 
-      - name: Commit and push updated image
+      - name: Commit and push updated images
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/scoreboard.png
-          git diff --staged --quiet || git commit -m "Update NFL scoreboard"
+          git add docs/scoreboard.png docs/bible_verse.png
+          git diff --staged --quiet || git commit -m "Update E1001 dashboard images"
           git push
